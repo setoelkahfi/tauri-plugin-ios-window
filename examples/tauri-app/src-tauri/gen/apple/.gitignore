@@ -1,3 +1,45 @@
+# ============================================================
+# gen/apple/.gitignore
+#
+# Strategy:
+#   - `cargo tauri ios init` regenerates project.yml (XcodeGen)
+#   - `tuist generate`       regenerates *.xcodeproj, *.xcworkspace, Derived/
+#   - Everything else is hand-authored source of truth → tracked
+# ============================================================
+
+# ------------------------------------------------------------------
+# Tauri-regenerated: XcodeGen manifest
+# Re-created by `cargo tauri ios init` from tauri.conf.json.
+# We use Project.swift (Tuist) as the Xcode project source of truth,
+# so project.yml is a Tauri implementation detail we don't need.
+# ------------------------------------------------------------------
+project.yml
+
+# ------------------------------------------------------------------
+# Tuist-regenerated: Xcode project & workspace
+# Fully described by Project.swift → always regenerate, never edit.
+# ------------------------------------------------------------------
+*.xcodeproj/
+*.xcworkspace/
+
+# ------------------------------------------------------------------
+# Tuist-regenerated: derived sources & info plists
+# Auto-synthesised from Project.swift (asset accessors, bundle IDs…).
+# ------------------------------------------------------------------
+Derived/
+
+# ------------------------------------------------------------------
+# Xcode runtime noise
+# ------------------------------------------------------------------
 xcuserdata/
+
+# ------------------------------------------------------------------
+# Rust / Cargo build output
+# (also covered by src-tauri/.gitignore, belt-and-suspenders here)
+# ------------------------------------------------------------------
 build/
+
+# ------------------------------------------------------------------
+# Compiled Rust static libraries injected by xcode-script
+# ------------------------------------------------------------------
 Externals/
